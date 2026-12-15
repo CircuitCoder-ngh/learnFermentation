@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" data-page="half">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brine &amp; Bubbles: a home fermentation guide</title>
+  <meta name="description" content="A home fermentation guide: the science in brief, how to invent your own ferments safely, and 16 recipes for krauts, pickles, sodas, kefir, and more. Prints as a gift booklet.">
+  <meta name="theme-color" content="#173F39">
+  <meta property="og:title" content="Brine & Bubbles: a home fermentation guide">
+  <meta property="og:description" content="The science in brief, how to stay safe, and 16 recipes for krauts, pickles, sodas, and other living things.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <style id="page-rule"></style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Brine and Bubbles, back to top">
+        <svg viewBox="0 0 32 40" aria-hidden="true"><rect x="8" y="2" width="16" height="6" rx="2" fill="#C6CFCA"/><path d="M10,8H22V10C22,12 28,13 28,17V34Q28,38 24,38H8Q4,38 4,34V17C4,13 10,12 10,10Z" fill="#D6DC8E" stroke="#9DD0C5" stroke-width="2"/><circle cx="12" cy="28" r="2" fill="#fff" fill-opacity=".8"/><circle cx="19" cy="22" r="1.5" fill="#fff" fill-opacity=".8"/><circle cx="15" cy="33" r="1.2" fill="#fff" fill-opacity=".8"/></svg>
+        <span>Brine &amp; Bubbles</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#science">The science</a>
+        <a href="#invent">Make your own</a>
+        <a href="#safety">Safety</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#booklet" class="nav-booklet">Booklet</a>
+      </nav>
+      <a class="btn btn-tape btn-small topbar-cta" href="#booklet">Print a booklet</a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <h1>Brine &amp; Bubbles</h1>
+      <div class="hero-copy">
+        <p class="hero-dek">A home fermentation guide: how it works, how to keep it safe, and sixteen recipes for krauts, pickles, sodas, kefir, and other living things.</p>
+        <div class="hero-actions">
+          <a class="btn btn-tape" href="#recipes">Browse the recipes</a>
+          <a class="btn btn-ghost-light" href="#science">Start with the science</a>
+        </div>
+      </div>
+    </div>
+    <div class="shelf alive" aria-label="A shelf of ferments. Choose a jar to open its recipe.">
+      <div class="shelf-jars" id="shelf-jars"></div>
+      <div class="plank" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Booklet front matter: built when you print -->
+  <div id="bk-front" class="print-only"></div>
+
+  <main id="main">
+    <!-- ───────────── PART ONE: THE SCIENCE ───────────── -->
+    <section id="science" class="part part-science">
+      <div class="wrap">
+        <header class="part-head">
+          <h2>How fermentation works</h2>
+          <p class="lede">Fermentation is controlled spoilage. You set up conditions (salt, sugar, no air, the right warmth) where a few helpful microbes win the race for the food. They eat its sugars and leave behind acid, gas, and sometimes a little alcohol. The acid preserves the food, sharpens its flavor, and keeps harmful microbes out.</p>
+        </header>
+
+        <div class="microbes">
+          <figure class="microbe">
+            <div class="microbe-art" data-art="microbe:lab"></div>
+            <figcaption>
+              <h3>Lactic acid bacteria</h3>
+              <p>Already living on every cabbage leaf and cucumber skin. They turn sugar into lactic acid, and they’re behind sauerkraut, kimchi, pickles, yogurt, kefir, and the sour in sourdough.</p>
+            </figcaption>
+          </figure>
+          <figure class="microbe">
+            <div class="microbe-art" data-art="microbe:yeast"></div>
+            <figcaption>
+              <h3>Yeasts</h3>
+              <p>Turn sugar into alcohol and carbon dioxide. They put the fizz in ginger beer and kombucha and the rise in bread.</p>
+            </figcaption>
+          </figure>
+          <figure class="microbe">
+            <div class="microbe-art" data-art="microbe:aab"></div>
+            <figcaption>
+              <h3>Acetic acid bacteria</h3>
+              <p>Need oxygen to work. They turn alcohol into vinegar, which is why kombucha brews under a cloth instead of a lid.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <figure class="pathways">
+          <figcaption><h3>Three things sugar can become</h3></figcaption>
+          <div class="path-row" style="--c: var(--lab)">
+            <span class="node">Sugar</span>
+            <span class="arrow"><span>lactic acid bacteria</span></span>
+            <span class="node node-out">Lactic acid</span>
+            <span class="path-eg">Kraut, kimchi, pickles, yogurt, kefir</span>
+          </div>
+          <div class="path-row" style="--c: var(--yeast)">
+            <span class="node">Sugar</span>
+            <span class="arrow"><span>yeasts</span></span>
+            <span class="node node-out">Alcohol + CO₂</span>
+            <span class="path-eg">The fizz in sodas, the rise in bread</span>
+          </div>
+          <div class="path-row" style="--c: var(--aab)">
+            <span class="node">Alcohol</span>
+            <span class="arrow"><span>acetic acid bacteria + air</span></span>
+            <span class="node node-out">Vinegar</span>
+            <span class="path-eg">Kombucha’s bite, every vinegar</span>
+          </div>
+        </figure>
+
+        <div class="acid">
+          <div class="acid-text">
+            <h3>Acid is the safety system</h3>
+            <p>The number that matters most is <strong>pH</strong>. The bacterium behind botulism can’t grow or make its toxin below <strong>pH 4.6</strong>, and most other food-poisoning bacteria struggle there too. A healthy vegetable ferment crosses that line within two or three days and keeps dropping. Salt, or a splash of live starter, holds the door shut until the acid arrives.</p>
+            <p>pH test strips covering roughly 2–6 cost a few dollars and take out the guesswork: dip, wait, compare the color.</p>
+          </div>
+          <div class="charts">
+            <figure class="chart-card">
+              <figcaption>
+                <h4>Sauerkraut pH over its first two weeks</h4>
+                <p>A typical pattern at 20 °C (68 °F), for illustration. Your jar will vary with temperature and salt.</p>
+              </figcaption>
+              <div class="chart" data-chart="ph"></div>
+            </figure>
+            <figure class="chart-card">
+              <figcaption>
+                <h4>Where finished ferments land</h4>
+                <p>Approximate pH ranges, with fresh ingredients for comparison.</p>
+              </figcaption>
+              <div class="chart" data-chart="ranges"></div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── MAKE YOUR OWN ───────────── -->
+    <section id="invent" class="part part-invent">
+      <div class="wrap">
+        <header class="part-head">
+          <h2>Inventing your own</h2>
+          <p class="lede">Every recipe here is a variation on a few proven templates. Keep the template’s safety numbers fixed and you can change almost everything else: the vegetables, the spices, the fruit, the timing.</p>
+        </header>
+
+        <ol class="method-steps">
+          <li>
+            <h3>Pick the template</h3>
+            <p>Vegetables ferment with salt. Sweet drinks ferment with sugar plus a live starter. Milk ferments with a culture. Match your idea to one of these.</p>
+          </li>
+          <li>
+            <h3>Weigh, and use the ratio</h3>
+            <p>Salt is measured as a percentage of weight, so a kitchen scale is the most important tool you own. The table below has the numbers.</p>
+          </li>
+          <li>
+            <h3>Keep it under</h3>
+            <p>Vegetables stay below the brine, away from air, where mold can’t grow. Use a weight. Drinks made with a SCOBY or grains get a cloth cover instead.</p>
+          </li>
+          <li>
+            <h3>Keep it cool-ish</h3>
+            <p>Most vegetables ferment best at 18–22 °C (64–72 °F). Warmer is faster but softer; colder is slower but perfectly fine.</p>
+          </li>
+          <li>
+            <h3>Check that it sours</h3>
+            <p>Look for bubbles in 1–3 days and a clean sour smell. A pH strip should read 4.6 or lower within the first few days.</p>
+          </li>
+          <li>
+            <h3>Chill it when you like it</h3>
+            <p>The fridge slows fermentation to a crawl. Move the jar there once the flavor is right, and label it with the date.</p>
+          </li>
+        </ol>
+
+        <div class="ratio-grid">
+          <figure class="ratios">
+            <figcaption><h3>The safe ratios</h3></figcaption>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th scope="col">Template</th><th scope="col">Use it for</th><th scope="col">Ratio</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Dry salt</th><td>Shredded or grated vegetables that make their own brine: cabbage, carrot, beet, kohlrabi</td><td class="num"><b>2% of the vegetables’ weight (1.5–2.5%)</b><span>1 kg cabbage + 20 g salt</span></td></tr>
+                  <tr><th scope="row">Light brine</th><td>Whole or chunky firm vegetables: carrots, green beans, cauliflower, radishes</td><td class="num"><b>2.5–3% brine</b><span>1 L water + 25–30 g salt</span></td></tr>
+                  <tr><th scope="row">Strong brine</th><td>Cucumbers and peppers, which soften or mold easily</td><td class="num"><b>3.5–5% brine</b><span>1 L water + 35–50 g salt</span></td></tr>
+                  <tr><th scope="row">Sugar + starter</th><td>Sodas and tonics: kombucha, water kefir, ginger beer</td><td class="num"><b>5–8% sugar plus a live starter</b><span>1 L water + 50–80 g sugar</span></td></tr>
+                  <tr><th scope="row">Culture</th><td>Milk: yogurt and kefir</td><td class="num"><b>2–3 Tbsp live yogurt per liter, or 1–2 Tbsp kefir grains per 500 ml</b><span>1 L milk + 3 Tbsp yogurt</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="fine">Brine percentage means grams of salt per 100 g of water. Use salt without iodine or anti-caking agents, and water without chlorine: filtered or spring water. (Leaving tap water out overnight removes chlorine but not chloramine.)</p>
+          </figure>
+
+          <form class="calc screen-only" id="calc" aria-labelledby="calc-title">
+            <h3 id="calc-title">Salt calculator</h3>
+            <div class="seg" role="radiogroup" aria-label="Method">
+              <label><input type="radio" name="mode" value="dry" checked><span>Dry salt</span></label>
+              <label><input type="radio" name="mode" value="brine"><span>Brine</span></label>
+            </div>
+            <label class="field" for="calc-w"><span id="calc-w-label">Weight of prepared vegetables</span></label>
+            <div class="input-unit">
+              <input type="number" id="calc-w" value="1000" min="0" step="any" inputmode="decimal" aria-describedby="calc-w-label">
+              <select id="calc-unit" aria-label="Unit"></select>
+            </div>
+            <label class="field" for="calc-pct"><span>Salt</span> <output id="calc-pct-out" for="calc-pct">2%</output></label>
+            <input type="range" id="calc-pct" min="1.5" max="3" step="0.25" value="2">
+            <p class="calc-result" aria-live="polite"><output id="calc-result">20 g salt</output><span id="calc-hint">About 3¼ tsp of fine sea salt</span></p>
+            <p class="fine">Weigh your salt if you can. A teaspoon of flaky kosher salt weighs about half as much as a teaspoon of fine sea salt.</p>
+          </form>
+        </div>
+
+        <div class="rules">
+          <div class="rule-col rule-ok">
+            <h3>Change freely</h3>
+            <ul>
+              <li>The vegetables, as long as you use the right template for their texture</li>
+              <li>Spices, herbs, garlic, ginger, chilies, citrus zest</li>
+              <li>Fruit and juice in a second ferment</li>
+              <li>How long it ferments, to taste</li>
+              <li>The jar size, as long as the ratios stay the same</li>
+            </ul>
+          </div>
+          <div class="rule-col rule-no">
+            <h3>Leave these alone</h3>
+            <ul>
+              <li>Salt below 2% for vegetables</li>
+              <li>Skipping the starter liquid in kombucha or kvass</li>
+              <li>Oil in the jar: raw garlic or herbs kept in oil at room temperature are a known botulism risk</li>
+              <li>Meat, fish, and eggs: leave these to tested recipes from experts</li>
+              <li>Aluminum, copper, or old glazed crocks</li>
+              <li>Sealing fizzy ferments in bottles not made for pressure</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="extras">
+          <div class="combos">
+            <h3>Combinations to try</h3>
+            <ul class="combo-list">
+              <li><b>Cabbage</b> with juniper and apple</li>
+              <li><b>Carrot</b> with turmeric and black pepper</li>
+              <li><b>Beet</b> with orange zest and ginger</li>
+              <li><b>Cauliflower</b> with curry spices and garlic</li>
+              <li><b>Green beans</b> with dill and chili</li>
+              <li><b>Radish</b> with scallion and gochugaru</li>
+              <li><b>Red cabbage</b> with fennel seed and lemon</li>
+              <li><b>Hot peppers</b> with mango and garlic</li>
+            </ul>
+          </div>
+          <div class="kit">
+            <h3>The kit</h3>
+            <ul>
+              <li><b>Kitchen scale</b>, the one essential</li>
+              <li><b>Glass jars</b> with wide mouths</li>
+              <li><b>Weights</b>: glass discs, or a zip bag of brine</li>
+              <li><b>Airlock lids</b>, optional but they prevent mold</li>
+              <li><b>pH strips</b>, range about 2–6</li>
+              <li><b>Swing-top bottles</b> rated for pressure</li>
+              <li><b>Cloth and rubber bands</b> for drinks</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── SAFETY ───────────── -->
+    <section id="safety" class="part part-safety">
+      <div class="wrap">
+        <header class="part-head">
+          <h2>Staying safe</h2>
+          <p class="lede">Fermentation has a remarkable safety record: once acid-making bacteria get going, they crowd almost everything else out. The problems people do run into come from a short list of causes, and nearly all of them are preventable.</p>
+        </header>
+
+        <div class="risks">
+          <article class="risk sev-high">
+            <p class="sev"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 19 18H1Z" fill="currentColor"/><path d="M10 8v4.5M10 14.6v.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Serious</p>
+            <h3>Botulism</h3>
+            <p>Botulism spores live in soil and on produce. In airless, low-acid, low-salt conditions they can make a toxin you can’t see, smell, or taste. Acid stops them.</p>
+            <ul>
+              <li>Use the full salt ratio, and add live starter to low-salt ferments.</li>
+              <li>Make sure every ferment sours. If it hasn’t after a week, throw it out.</li>
+              <li>Never keep raw garlic or herbs in oil at room temperature.</li>
+              <li>Acidify garlic honey and test its pH.</li>
+              <li>Leave meat, fish, and low-acid preserves to tested expert recipes.</li>
+            </ul>
+          </article>
+          <article class="risk sev-high">
+            <p class="sev"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 19 18H1Z" fill="currentColor"/><path d="M10 8v4.5M10 14.6v.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Serious</p>
+            <h3>Exploding bottles</h3>
+            <p>Yeast keeps making gas in a sealed bottle, and ordinary glass can shatter.</p>
+            <ul>
+              <li>Use bottles made for carbonation, like swing-tops or reused soda bottles.</li>
+              <li>Fill one plastic bottle as a pressure gauge. When it’s rock-hard, refrigerate everything.</li>
+              <li>Never leave sealed bottles somewhere warm for days. Open them chilled, over the sink, pointed away.</li>
+            </ul>
+          </article>
+          <article class="risk sev-med">
+            <p class="sev"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="currentColor"/><path d="M10 5.5v5.5M10 13.8v.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Moderate</p>
+            <h3>Mold</h3>
+            <p>Mold needs air. It grows on anything poking above the brine, and some molds make toxins that spread below the surface.</p>
+            <ul>
+              <li>Keep everything at least 2 cm (¾ in) under the brine with a weight.</li>
+              <li>Use an airlock lid, or press the ferment down daily.</li>
+              <li>Fuzzy or colored growth means the batch goes in the compost.</li>
+            </ul>
+          </article>
+          <article class="risk sev-med">
+            <p class="sev"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="currentColor"/><path d="M10 5.5v5.5M10 13.8v.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Moderate</p>
+            <h3>The wrong container</h3>
+            <p>Acid pulls metal out of containers, and old or decorative glazed crocks can contain lead.</p>
+            <ul>
+              <li>Ferment in glass, food-grade plastic, or a crock sold as lead-free for fermenting.</li>
+              <li>Avoid aluminum, copper, and cast iron. Stainless steel is fine.</li>
+            </ul>
+          </article>
+          <article class="risk sev-med">
+            <p class="sev"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="currentColor"/><path d="M10 5.5v5.5M10 13.8v.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Moderate</p>
+            <h3>Hidden alcohol</h3>
+            <p>Kombucha, water kefir, ginger beer, and tepache usually contain 0.5–2% alcohol, and more after a long or warm bottle ferment.</p>
+            <ul>
+              <li>Keep that in mind for kids, pregnancy, sobriety, and medications.</li>
+              <li>Never try to distill a ferment.</li>
+            </ul>
+          </article>
+          <article class="risk sev-low">
+            <p class="sev"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="currentColor"/><path d="M6 10.2 8.8 13 14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Harmless</p>
+            <h3>Kahm yeast</h3>
+            <p>A flat, white, wrinkly film on the surface. It isn’t dangerous, but it can make things taste musty.</p>
+            <ul>
+              <li>Skim it off and keep going.</li>
+              <li>Cooler temperatures and less air make it less likely.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="look">
+          <div class="lookalikes">
+            <figure class="lookalike">
+              <div class="look-art" data-art="surface:kahm"></div>
+              <figcaption><h4>Kahm yeast: skim it</h4><p>Flat, white or cream, wrinkled like a thin skin, spread evenly across the surface.</p></figcaption>
+            </figure>
+            <figure class="lookalike">
+              <div class="look-art" data-art="surface:mold"></div>
+              <figcaption><h4>Mold: throw it out</h4><p>Fuzzy, raised, in round spots: blue, green, black, pink, or white fuzz.</p></figcaption>
+            </figure>
+          </div>
+          <div class="verdicts">
+            <div class="verdict verdict-keep">
+              <h3>Normal, keep going</h3>
+              <ul>
+                <li>Cloudy brine</li>
+                <li>White sediment on the bottom</li>
+                <li>Bubbles, fizz, and brine overflowing</li>
+                <li>Cabbage fading from green to yellow</li>
+                <li>Garlic turning blue or green (a harmless reaction with acid)</li>
+                <li>Brown strings hanging from a kombucha SCOBY</li>
+                <li>A sour, yeasty, or funky smell</li>
+              </ul>
+            </div>
+            <div class="verdict verdict-toss">
+              <h3>Throw it out</h3>
+              <ul>
+                <li>Fuzzy mold of any color</li>
+                <li>Pink, orange, or black slime or streaks</li>
+                <li>A rotten, putrid, or sewage smell</li>
+                <li>Slimy, mushy food that smells wrong</li>
+                <li>No sourness after a week at room temperature</li>
+                <li>Mold on top of a kombucha SCOBY</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <p class="doubt">When in doubt, throw it out.<span>A head of cabbage costs a few dollars.</span></p>
+
+        <aside class="care">
+          <h3>Go slowly if…</h3>
+          <p>you’re pregnant, immunocompromised, or managing a health condition: check with your doctor first, and stick to pasteurized milk. If ferments are new to you, start with a forkful a day, because a sudden load of live microbes can cause gas and bloating. And never give honey ferments to babies under one year old.</p>
+        </aside>
+
+        <p class="fine disclaimer">This guide is for education. For tested home-preservation methods, see the National Center for Home Food Preservation (nchfp.uga.edu) or your local food safety authority.</p>
+      </div>
+    </section>
+
+    <!-- ───────────── RECIPES ───────────── -->
+    <section id="recipes" class="part part-recipes">
+      <div class="wrap">
+        <header class="part-head part-head-row">
+          <h2>Recipes</h2>
+          <div class="filters" id="filters" role="group" aria-label="Filter recipes"></div>
+        </header>
+        <div class="grid" id="recipe-grid"></div>
+      </div>
+    </section>
+
+    <!-- Full recipes for the printed booklet: built when you print -->
+    <div id="print-recipes" class="print-only"></div>
+
+    <!-- ───────────── BOOKLET MAKER ───────────── -->
+    <section id="booklet" class="part part-booklet">
+      <div class="wrap">
+        <header class="part-head">
+          <h2>Print it as a booklet</h2>
+          <p class="lede">Choose the recipes, add a note for whoever you’re giving it to, and save it as a PDF. It comes out with a cover, contents page, the science and safety pages, every recipe on its own page, and a ferment log at the back.</p>
+        </header>
+
+        <form class="maker" id="maker">
+          <div class="maker-main">
+          <fieldset class="maker-recipes">
+            <legend>Recipes to include</legend>
+            <div class="pick-tools">
+              <span id="pick-count" aria-live="polite"></span>
+              <button type="button" class="link-btn" id="pick-all">Select all</button>
+              <button type="button" class="link-btn" id="pick-none">Clear</button>
+            </div>
+            <div id="pick-recipes" class="pick-groups"></div>
+          </fieldset>
+          <figure class="cover-preview" aria-hidden="true">
+            <div class="cp-page" id="cp-page">
+              <div class="cp-text">
+                <p class="cp-title">Brine &amp; Bubbles</p>
+                <p class="cp-sub">A little book of home fermentation</p>
+                <p class="cp-for" id="cp-for"></p>
+              </div>
+              <div class="cp-shelf" id="cp-shelf"></div>
+            </div>
+            <figcaption>Your cover</figcaption>
+          </figure>
+          </div>
+
+          <div class="maker-side">
+            <fieldset>
+              <legend>Paper size</legend>
+              <div class="sizes">
+                <label class="size"><input type="radio" name="size" value="half" checked><span><b>Half letter</b> 5.5 × 8.5 in. Booklet size; two pages fit on one sheet of letter paper.</span></label>
+                <label class="size"><input type="radio" name="size" value="a5"><span><b>A5</b> 148 × 210 mm. Booklet size for A4 paper.</span></label>
+                <label class="size"><input type="radio" name="size" value="letter"><span><b>Letter</b> 8.5 × 11 in. Full pages with larger type.</span></label>
+                <label class="size"><input type="radio" name="size" value="a4"><span><b>A4</b> 210 × 297 mm. Full pages with larger type.</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>A note inside the cover <span class="optional">(optional)</span></legend>
+              <div class="ded-grid">
+                <label class="text-field"><span>For</span><input type="text" id="ded-to" autocomplete="off" placeholder="Sam"></label>
+                <label class="text-field"><span>From</span><input type="text" id="ded-from" autocomplete="off" placeholder="Alex"></label>
+              </div>
+              <label class="text-field"><span>Message</span><textarea id="ded-msg" rows="3" placeholder="For your first jar of kraut. Happy fermenting!"></textarea></label>
+            </fieldset>
+
+            <label class="check check-light"><input type="checkbox" id="opt-journal" checked><span>Add two blank ferment log pages at the back</span></label>
+
+            <div class="maker-go">
+              <button type="button" class="btn btn-tape btn-big" id="print-booklet">Print or save as PDF</button>
+              <p class="maker-error" id="maker-error" role="alert"></p>
+            </div>
+            <div class="maker-help">
+              <p><b>Saving a PDF:</b> in the print window, set the destination to “Save as PDF.” Chrome or Edge give the best results, with page numbers and full-color pages.</p>
+              <p><b>Folding it into a booklet:</b> save a half-letter or A5 PDF, then print it double-sided with the “Booklet” option in Adobe Acrobat Reader, or take the PDF to a print shop.</p>
+              <p><a href="brine-and-bubbles-booklet.pdf" download>Download the ready-made booklet</a> (half letter, all 16 recipes).</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Booklet back matter: built when you print -->
+  <div id="bk-back" class="print-only"></div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Brine &amp; Bubbles is a home fermentation guide made for sharing. Weigh your salt, keep it under the brine, and trust your nose.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-bar">
+      <button type="button" class="sheet-close" id="sheet-close" aria-label="Close recipe">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <button type="button" class="btn btn-line btn-small sheet-print" id="sheet-print">Print this recipe</button>
+    <div id="sheet-content" tabindex="-1" autofocus></div>
+  </dialog>
+
+  <script src="js/recipes.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

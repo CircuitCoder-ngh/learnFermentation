@@ -1,0 +1,232 @@
+/*
+  Brine & Bubbles: booklet styles.
+  The page size and margins are set by js/app.js (see pageRule) when you print,
+  using the size chosen in "Print it as a booklet". Type sizes below are in rem,
+  so they scale with the root size set per paper size.
+*/
+@media print {
+  :root { --r-xl: 9pt; --r: 6pt; --jar-line: #2C5F57; }
+  html { font-size: 9pt; scroll-behavior: auto; }
+  html[data-page="letter"], html[data-page="a4"] { font-size: 10.5pt; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { background: #fff; font-size: 1rem; line-height: 1.42; }
+
+  .topbar, .hero, #recipes, #booklet, .site-footer, .sheet, .skip, .screen-only { display: none !important; }
+  .print-only { display: block !important; }
+  html.print-single #main > .part, html.print-single #bk-front, html.print-single #bk-back { display: none !important; }
+  html.print-single .recipe:first-child { break-before: auto; }
+
+  h1, h2, h3, h4 { break-after: avoid; }
+  h2 { font-size: 2.3rem; }
+  h3 { font-size: 1.22rem; }
+  p, li { orphans: 2; widows: 2; }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: none; padding: 0; }
+  .part { padding: 0; background: none !important; border: 0 !important; break-before: page; }
+  .part-head { margin: 0 0 1.2rem; max-width: none; }
+  .lede { font-size: 1.06rem; }
+  .fine { font-size: .82rem; }
+
+  /* ── Full-bleed pages (cover and back) ── */
+  .bk-bleed {
+    page: bleed;
+    position: relative; overflow: hidden;
+    width: var(--pw); height: var(--ph);
+    background: radial-gradient(ellipse 75% 45% at 72% 12%, rgba(140, 197, 186, .26), transparent 70%), #173F39;
+    color: #E8F2EE;
+  }
+  .bk-cover { display: flex; flex-direction: column; break-after: page; }
+  .bk-cover-text { padding: 13% 11% 0; flex: 1; }
+  .bk-title { font: 5.2rem/.88 var(--display); color: #EEF7F3; margin: 0 0 .35em; letter-spacing: -.01em; }
+  html[data-page="letter"] .bk-title, html[data-page="a4"] .bk-title { font-size: 7rem; }
+  .bk-sub { font-size: 1.35rem; color: #A9C9C0; margin: 0; }
+  .bk-cover-for { margin-top: 1.4rem; font: 1.2rem var(--display); color: #EFE5C2; }
+  .bk-shelf { display: flex; justify-content: center; align-items: flex-end; gap: 2.5%; padding: 0 8%; --jar-line: #A3D4C9; --jar-shadow: rgba(0, 0, 0, .35); }
+  .bk-jar { flex: none; }
+  .bk-jar svg { width: 100%; height: auto; display: block; }
+  .bk-plank { position: relative; height: .2in; margin: -.06in 0 .28in; background: linear-gradient(#DCC394, #C7A673); box-shadow: 0 .09in 0 #98794B; }
+  .bk-plank:last-child { margin-bottom: .75in; }
+  html[data-page="letter"] .bk-plank, html[data-page="a4"] .bk-plank { height: .26in; }
+  html[data-page="letter"] .bk-plank:last-child, html[data-page="a4"] .bk-plank:last-child { margin-bottom: 1in; }
+
+  .bk-back { break-before: page; display: flex; flex-direction: column; justify-content: flex-end; }
+  .bk-back-jar { width: 22%; margin: 0 0 1.4rem 11%; --jar-line: #A3D4C9; --jar-shadow: rgba(0, 0, 0, .35); }
+  .bk-back-jar svg { width: 100%; height: auto; display: block; }
+  .bk-back-text { padding: 0 11% 14%; }
+  .bk-back-line { font: 1.9rem/1.15 var(--display); color: #EEF7F3; margin: 0 0 1.2rem; }
+  .bk-url, .bk-made { color: #A9C9C0; margin: 0 0 .3rem; font-size: 1rem; }
+
+  /* ── Front matter ── */
+  .bk-note { break-before: page; }
+  .bk-dedication { padding: 18% 0 12%; margin-bottom: 10%; border-bottom: 1.5px dashed var(--line); }
+  .bk-for { font: 2.6rem/1 var(--display); margin: 0 0 1.2rem; }
+  .bk-msg { font-size: 1.3rem; line-height: 1.45; font-style: italic; margin: 0 0 1.2rem; max-width: 26em; }
+  .bk-from { font: 1.35rem var(--display); color: var(--link); margin: 0; }
+  .bk-howto h2 { font-size: 1.7rem; }
+  .bk-howto p { max-width: 34em; }
+  .bk-howto h3 { font-size: 1.25rem; margin: 1.4rem 0 .5rem; }
+  .bk-rules { padding-left: 1.3rem; margin: 0; }
+  .bk-rules li { margin-bottom: .3rem; padding-left: .2rem; }
+  .bk-rules li::marker { font-family: var(--display); color: var(--link); }
+  .bk-note:not(:has(.bk-dedication)) .bk-howto { padding-top: 12%; }
+
+  .bk-toc { break-before: page; }
+  .bk-toc h2 { font-size: 2.6rem; margin-bottom: 1rem; }
+  .toc-part h3 { font-size: 1.25rem; margin: 1rem 0 .35rem; }
+  .toc-part:first-of-type h3 { margin-top: 0; }
+  .toc-hint { font-size: .85rem; color: var(--ink-2); margin: 0 0 .3rem; }
+  .toc-part h4 { margin: .55rem 0 .1rem; font-size: .85rem; color: var(--ink-2); }
+  .toc-plain, .toc-list { list-style: none; padding: 0; margin: 0; }
+  .toc-plain li { padding: .12rem 0; }
+  .toc-list li { display: flex; gap: .5rem; padding: .14rem 0; border-bottom: 1px dotted #C5D8D0; }
+  .toc-no { font-family: var(--display); min-width: 1.4rem; color: var(--link); }
+  html[data-page="letter"] .toc-list, html[data-page="a4"] .toc-list { columns: 2; column-gap: 2rem; }
+  html[data-page="letter"] .toc-list li, html[data-page="a4"] .toc-list li { break-inside: avoid; }
+
+  .bk-divider { break-before: page; }
+  .bk-divider h2 { font: 700 1.1rem var(--body); color: var(--ink-2); margin: 0 0 1.4rem; }
+  .bk-divider h2 span { display: block; font: 3.6rem/1 var(--display); color: var(--ink); margin-top: .2rem; }
+  .bk-scope-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6%; margin-top: 18%; }
+  .bk-scope-row svg { width: 100%; height: auto; display: block; }
+  .bk-jar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem .7rem; }
+  .bk-jar-grid figure { margin: 0; break-inside: avoid; }
+  .bk-mini { height: .95in; display: flex; justify-content: center; align-items: flex-end; }
+  html[data-page="letter"] .bk-mini, html[data-page="a4"] .bk-mini { height: 1.35in; }
+  .bk-mini svg { height: 100%; width: auto; }
+  .bk-jar-grid figcaption { font-size: .8rem; line-height: 1.25; margin-top: .3rem; text-align: center; }
+  .bk-jar-grid figcaption b { display: block; font: 1rem var(--display); color: var(--link); }
+
+  /* ── Part one: science ── */
+  .microbes { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin: 0 0 1.4rem; }
+  .microbe { break-inside: avoid; }
+  .microbe-art { width: 5.5rem; margin-bottom: .5rem; }
+  .microbe h3 { font-size: 1.1rem; margin-bottom: .25rem; }
+  .microbe p { font-size: .92rem; }
+  .pathways { break-inside: avoid; margin: 0 0 1.4rem; padding: .9rem 1.1rem; }
+  .pathways h3 { font-size: 1.1rem; }
+  .path-row { padding: .7rem 0; grid-template-columns: 5.2rem minmax(8rem, 1.1fr) 8rem 1fr; gap: .8rem; }
+  .node { padding: .25rem .65rem; font-size: .92rem; }
+  .arrow span { font-size: .78rem; bottom: 6px; }
+  .path-eg { font-size: .9rem; }
+  .acid { break-before: page; }
+  .acid-text p { margin-bottom: .6rem; }
+  .acid-text { max-width: none; margin-bottom: 1rem; }
+  .acid-text h3 { font-size: 1.5rem; }
+  .charts { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .chart-card { break-inside: avoid; padding: .8rem .9rem .6rem; border-radius: var(--r); }
+  .chart-card h4 { font-size: .98rem; }
+  .chart-card figcaption p { font-size: .8rem; margin-bottom: .4rem; }
+  .c-tip, .c-hover, .c-hit { display: none; }
+
+  /* ── Make your own ── */
+  .method-steps { grid-template-columns: repeat(3, 1fr); gap: 1rem 1.4rem; margin: 0 0 1.4rem; }
+  .method-steps li { padding-top: 2.6rem; break-inside: avoid; }
+  .method-steps li::before { width: 2rem; height: 2rem; font-size: 1rem; border-width: 2px; }
+  .method-steps h3 { font-size: 1.08rem; }
+  .method-steps p { font-size: .92rem; }
+  .ratio-grid { display: block; margin: 0 0 1.4rem; }
+  .ratios { padding: .9rem 1rem; break-inside: avoid; background: #F3F7F4; border-radius: var(--r); }
+  .ratios h3 { font-size: 1.2rem; }
+  table { font-size: .85rem; }
+  th, td { padding: .4rem .4rem; }
+  tbody th { font-size: .95rem; }
+  .rules { gap: 1rem; margin: 0 0 1.4rem; }
+  .rule-col { padding: .9rem 1rem; break-inside: avoid; border: 1px solid var(--line); background: #fff; border-radius: var(--r); }
+  .rule-col h3 { font-size: 1.15rem; }
+  .rule-col li { padding: .3rem 0 .3rem 1.6rem; font-size: .92rem; }
+  .rule-col li::before { top: .45rem; width: 1rem; height: 1rem; background-size: .7rem; }
+  .extras { gap: 1.4rem; break-inside: avoid; }
+  .extras h3 { font-size: 1.15rem; }
+  .combo-list { gap: .35rem; }
+  .combo-list li { background: #F3F7F4; padding: .25rem .7rem; font-size: .88rem; }
+  .kit li { padding: .12rem 0; font-size: .92rem; }
+
+  /* ── Safety ── */
+  .risks { grid-template-columns: repeat(2, 1fr); gap: 1.2rem 1.6rem; margin: 0 0 1.4rem; }
+  .risk { break-inside: avoid; padding-top: .6rem; border-top-width: 3px; }
+  .risk h3 { font-size: 1.25rem; margin-bottom: .2rem; }
+  .risk > p:not(.sev) { font-size: .95rem; margin-bottom: .5rem; }
+  .risk li { font-size: .92rem; margin-bottom: .2rem; }
+  .sev { font-size: .82rem; margin-bottom: .3rem; }
+  .look { display: block; margin: 0 0 1.2rem; }
+  .lookalikes { gap: 1.2rem; margin-bottom: 1.2rem; break-inside: avoid; }
+  .lookalike { display: grid; grid-template-columns: 5.6rem 1fr; gap: .8rem; align-items: center; }
+  .look-art { width: 5.6rem; margin: 0; }
+  .lookalike h4 { font-size: .98rem; }
+  .lookalike p { font-size: .88rem; }
+  .verdicts { gap: 1rem; }
+  .verdict { padding: .9rem 1rem; break-inside: avoid; border-radius: var(--r); }
+  .verdict h3 { font-size: 1.15rem; }
+  .verdict li { font-size: .92rem; padding: .18rem 0 .18rem 1.4rem; }
+  .verdict li::before { top: .42rem; width: .85rem; height: .85rem; background-size: .6rem; }
+  .doubt { font-size: 1.7rem; margin: 0 0 1rem; break-inside: avoid; }
+  .doubt span { font-size: .95rem; }
+  .cover-preview { display: none; }
+  .care { padding: .9rem 1.1rem; margin: 0 0 1rem; max-width: none; break-inside: avoid; border-radius: var(--r); }
+  .care h3 { font-size: 1.15rem; }
+
+  /* ── Recipes ── */
+  .recipe { break-before: page; }
+  .recipe-head { border-radius: var(--r-xl); padding: 1.1rem 1.3rem; grid-template-columns: 30% 1fr; gap: 1.3rem; break-inside: avoid; }
+  .recipe-name { font-size: 2.2rem; padding-right: 0; margin-bottom: .35rem; }
+  .recipe-blurb { font-size: 1rem; margin-bottom: .8rem; }
+  .facts { grid-template-columns: repeat(4, auto); gap: .2rem 1.3rem; }
+  .facts dt { font-size: .76rem; }
+  .facts dd { font-size: .92rem; }
+  .tape-no { font-size: .95rem; margin-bottom: .45rem; }
+  .recipe-body { padding: 1.2rem 0 0; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.1rem 1.6rem; }
+  .recipe-body h3 { font-size: 1.2rem; margin-bottom: .35rem; }
+  .ingredients { margin-bottom: 1rem; }
+  .ingredients li { padding: .28rem 0; font-size: .95rem; break-inside: avoid; }
+  .ing-group { font-size: .85rem; margin-top: .6rem; }
+  .equipment { font-size: .9rem; }
+  .steps { margin-bottom: 0; }
+  .steps li { padding-left: 2.1rem; padding-top: .1rem; margin-bottom: .55rem; break-inside: avoid; min-height: 1.7rem; }
+  .steps li::before { top: 0; width: 1.5rem; height: 1.5rem; font-size: .8rem; border-width: 1.5px; }
+  .notes { display: block; columns: 2; column-gap: .7rem; padding: 1rem 0 0; }
+  html[data-page="letter"] .recipe-head, html[data-page="a4"] .recipe-head { grid-template-columns: 22% 1fr; padding: .9rem 1.3rem; }
+  .note { display: block; padding: .7rem .85rem; margin-bottom: .7rem; break-inside: avoid; border: 1px solid #D6E3DE; border-radius: var(--r); }
+  .note h4 { font-size: .95rem; margin-bottom: .25rem; }
+  .note, .note dd { font-size: .9rem; }
+  .note-safety { border-color: #EBC9C0; }
+
+  /* ── Ferment log ── */
+  .bk-journal { break-before: page; }
+  .bk-journal h2 { font-size: 2.1rem; margin-bottom: .8rem; }
+  .log { table-layout: fixed; font-size: .82rem; }
+  .log th { border-bottom: 2px solid var(--ink); padding: .3rem .4rem; color: var(--ink-2); }
+  .log th:nth-child(1), .log th:nth-child(5) { width: 15%; }
+  .log th:nth-child(3) { width: 15%; }
+  .log td { height: 3.5rem; border-bottom: 1px solid var(--line); border-right: 1px solid #E2EBE7; }
+  .log td:last-child { border-right: 0; }
+
+  /* ── Small booklet pages: half letter and A5 ── */
+  html[data-page="half"] .microbes, html[data-page="a5"] .microbes { grid-template-columns: 1fr; gap: .7rem; }
+  html[data-page="half"] .microbe, html[data-page="a5"] .microbe { display: grid; grid-template-columns: 4.6rem 1fr; gap: .9rem; align-items: center; }
+  html[data-page="half"] .microbe-art, html[data-page="a5"] .microbe-art { width: 4.6rem; margin: 0; }
+  html[data-page="half"] .path-row, html[data-page="a5"] .path-row { grid-template-columns: auto 1fr auto; grid-template-areas: "a b c" "d d d"; row-gap: .35rem; padding-top: 1.35rem; }
+  html[data-page="half"] .path-row > :nth-child(1), html[data-page="a5"] .path-row > :nth-child(1) { grid-area: a; }
+  html[data-page="half"] .path-row > :nth-child(2), html[data-page="a5"] .path-row > :nth-child(2) { grid-area: b; }
+  html[data-page="half"] .path-row > :nth-child(3), html[data-page="a5"] .path-row > :nth-child(3) { grid-area: c; }
+  html[data-page="half"] .path-row > :nth-child(4), html[data-page="a5"] .path-row > :nth-child(4) { grid-area: d; }
+  html[data-page="half"] .charts, html[data-page="a5"] .charts { grid-template-columns: 1fr; gap: .6rem; }
+  html[data-page="half"] .charts .c-svg, html[data-page="a5"] .charts .c-svg { width: 84%; margin: 0 auto; }
+  html[data-page="half"] .chart-card, html[data-page="a5"] .chart-card { padding: .6rem .8rem .4rem; }
+  html[data-page="half"] .method-steps, html[data-page="a5"] .method-steps { grid-template-columns: 1fr 1fr; }
+  html[data-page="half"] .rules, html[data-page="a5"] .rules { grid-template-columns: 1fr; }
+  html[data-page="half"] .extras, html[data-page="a5"] .extras { grid-template-columns: 1fr; }
+  html[data-page="half"] .risks, html[data-page="a5"] .risks { grid-template-columns: 1fr 1fr; gap: 1rem 1.1rem; }
+  html[data-page="half"] .lookalikes, html[data-page="a5"] .lookalikes { grid-template-columns: 1fr; gap: .8rem; }
+  html[data-page="half"] .recipe-head, html[data-page="a5"] .recipe-head { grid-template-columns: 34% 1fr; padding: .9rem 1rem; gap: 1rem; }
+  html[data-page="half"] .recipe-name, html[data-page="a5"] .recipe-name { font-size: 1.85rem; }
+  html[data-page="half"] .recipe-blurb, html[data-page="a5"] .recipe-blurb { font-size: .95rem; }
+  html[data-page="half"] .facts, html[data-page="a5"] .facts { grid-template-columns: repeat(2, auto); }
+  html[data-page="half"] .recipe-body, html[data-page="a5"] .recipe-body { grid-template-columns: 1fr; padding-top: 1rem; }
+  html[data-page="half"] .equipment, html[data-page="a5"] .equipment { columns: 2; column-gap: 1.4rem; }
+  html[data-page="half"] .ingredients li, html[data-page="a5"] .ingredients li { padding: .2rem 0; }
+  html[data-page="half"] .ing-long .recipe-side, html[data-page="a5"] .ing-long .recipe-side { columns: 2; column-gap: 1.3rem; }
+  html[data-page="half"] .ing-long .recipe-side h3, html[data-page="a5"] .ing-long .recipe-side h3 { column-span: all; }
+  html[data-page="half"] .ing-long .ing-group, html[data-page="a5"] .ing-long .ing-group { break-after: avoid; }
+  html[data-page="half"] .ing-long .equipment, html[data-page="a5"] .ing-long .equipment { columns: auto; }
+}
